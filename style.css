@@ -1,0 +1,215 @@
+css code 
+
+/* =========================
+   GLOBAL RESET & FONT
+========================= */
+* {
+    box-sizing: border-box;
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+/* =========================
+   DARK BLUE FINTECH BACKGROUND
+========================= */
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(
+        135deg,
+        #0466C8,
+        #0353A4,
+        #023E7D,
+        #002855,
+        #001233
+    );
+    background-size: 400% 400%;
+    animation: gradientFlow 14s ease infinite;
+    position: relative;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+
+/* GRID / DEPTH ILLUSION LAYER */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px),
+        radial-gradient(circle at 20% 30%, rgba(4,102,200,0.25), transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(3,83,164,0.25), transparent 45%);
+    background-size:
+        80px 80px,
+        80px 80px,
+        100% 100%,
+        100% 100%;
+    animation: subtleDrift 20s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* =========================
+   PAGE CENTERING
+========================= */
+.page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* =========================
+   GLASSMORPHISM CARD
+========================= */
+.card {
+    width: 520px;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.18);
+    box-shadow: 0 35px 70px rgba(0,0,0,0.55);
+    overflow: hidden;
+    animation: cardEnter 0.9s ease;
+}
+
+/* =========================
+   HEADER
+========================= */
+.header {
+    padding: 32px 24px;
+    text-align: center;
+    background: linear-gradient(135deg, #0466C8, #0353A4);
+    color: #ffffff;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 26px;
+    letter-spacing: 0.7px;
+}
+
+.header p {
+    margin-top: 8px;
+    font-size: 14px;
+    color: #D9E3F0;
+}
+
+/* =========================
+   FORM
+========================= */
+form {
+    padding: 26px;
+}
+
+label {
+    display: block;
+    margin-top: 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #E6ECF5;
+}
+
+/* =========================
+   INPUTS & SELECTS
+========================= */
+input,
+select {
+    width: 100%;
+    padding: 13px 14px;
+    margin-top: 6px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.35);
+    background: rgba(255,255,255,0.92);
+    font-size: 14px;
+    transition: all 0.35s ease;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    transform: scale(1.04);
+    border-color: #0466C8;
+    box-shadow:
+        0 0 0 3px rgba(4, 102, 200, 0.45),
+        0 10px 25px rgba(4, 102, 200, 0.35);
+}
+
+/* =========================
+   BUTTON
+========================= */
+button {
+    width: 100%;
+    margin-top: 30px;
+    padding: 15px;
+    border-radius: 14px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #0466C8, #023E7D);
+    transition: all 0.4s ease;
+}
+
+button:hover {
+    transform: translateY(-4px) scale(1.04);
+    box-shadow:
+        0 22px 45px rgba(4, 102, 200, 0.55),
+        0 0 25px rgba(4, 102, 200, 0.5);
+}
+
+/* =========================
+   RESULT / OUTPUT
+========================= */
+.result {
+    margin: 22px;
+    padding: 16px;
+    border-radius: 14px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+    background: linear-gradient(135deg, #33415C, #5C677D);
+    animation: resultPulse 1.6s ease-in-out infinite alternate;
+}
+
+/* =========================
+   MICRO-ANIMATIONS
+========================= */
+@keyframes gradientFlow {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes subtleDrift {
+    from { transform: translateY(0); }
+    to   { transform: translateY(-80px); }
+}
+
+@keyframes cardEnter {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes resultPulse {
+    from {
+        box-shadow: 0 0 10px rgba(92, 103, 125, 0.6);
+    }
+    to {
+        box-shadow: 0 0 28px rgba(92, 103, 125, 0.95);
+    }
+}

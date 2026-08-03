@@ -1,0 +1,87 @@
+html code
+
+ 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Loan Status Predictor</title>
+
+    <!-- VERY IMPORTANT LINE -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<canvas id="grid-bg"></canvas>
+
+<div class="page">
+
+    <div class="card">
+
+        <div class="header">
+            <h1> 🏦 Loan Status Predictor</h1>
+            
+        </div>
+
+        <form method="POST">
+
+            <label>Loan ID</label>
+            <input type="number" name="loan_id" required>
+
+            <label>Number of Dependents</label>
+            <input type="number" name="dependents" required>
+
+            <label>Annual Income</label>
+            <input type="number" name="income" required>
+
+            <label>Loan Amount</label>
+            <input type="number" name="loan_amount" required>
+
+            <label>Loan Term</label>
+            <input type="number" name="loan_term" required>
+
+            <label>CIBIL Score</label>
+            <input type="number" name="cibil" required>
+
+            <label>Residential Assets Value</label>
+            <input type="number" name="residential" required>
+
+            <label>Commercial Assets Value</label>
+            <input type="number" name="commercial" required>
+
+            <label>Luxury Assets Value</label>
+            <input type="number" name="luxury" required>
+
+            <label>Bank Asset Value</label>
+            <input type="number" name="bank" required>
+
+            <label>Self Employed</label>
+            <select name="self_employed" required>
+                <option value="1">Yes</option>
+                <option value="0">No</option>
+            </select>
+
+            <label>Educated</label>
+            <select name="educated" required>
+                <option value="1">Yes</option>
+                <option value="0">No</option>
+            </select>
+
+            <button type="submit">Predict Loan Status</button>
+
+        </form>
+
+        {% if prediction %}
+        <div class="result">
+            {{ prediction }}
+        </div>
+        {% endif %}
+
+    </div>
+
+</div>
+--------
+
+
+</body>
+</html>
